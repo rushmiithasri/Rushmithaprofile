@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rushmitha | Data Analyst Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Resume Download Section */
+        .resume-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .resume-container {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 16px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .resume-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .resume-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .resume-container h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .resume-container p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+        
+        .resume-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: white;
+            color: var(--primary);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+        
+        .view-btn:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .file-info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--success);
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .file-info h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-details {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .file-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+        }
+        
+        /* Key Metrics */
+        .metrics {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .metrics h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 50px;
+        }
+        
+        .metrics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .metric-card {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin-bottom: 50px;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .skill-tag {
+            background-color: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        /* Experience Section */
+        .experience {
+            padding: 100px 0;
+            background-color: #f1f5f9;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #cbd5e1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 80px;
+        }
+        
+        .timeline-date {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            width: 100px;
+            text-align: center;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .timeline-content ul {
+            padding-left: 20px;
+            color: var(--gray);
+        }
+        
+        .timeline-content li {
+            margin-bottom: 8px;
+        }
+        
+        /* Skills Section */
+        .skills {
+            padding: 100px 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .skill-category h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-category h3 i {
+            color: var(--primary);
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-item {
+            background-color: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .contact .section-title {
+            color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .resume-container {
+                padding: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                padding-left: 60px;
+            }
+            
+            .timeline-date {
+                width: 80px;
+                font-size: 0.9rem;
+            }
+            
+            .resume-container {
+                padding: 30px 20px;
+            }
+            
+            .resume-container h2 {
+                font-size: 2rem;
+            }
+            
+            .resume-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .download-btn, .view-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .file-details {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Rush<span>mitha</span></a>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#resume">Resume</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Data Analyst with <span>9+ Years</span> of Enterprise Experience</h1>
+                <p>Transforming complex business problems into actionable insights using Power BI, Tableau, SQL, and Python. Expert in building scalable BI ecosystems that drive 85%+ reduction in manual reporting.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="cta-button">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Download Section -->
+    <section id="resume" class="resume-section">
+        <div class="container">
+            <div class="resume-container">
+                <div class="resume-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h2>Download My Resume</h2>
+                <p>Access my comprehensive professional resume detailing 9+ years of experience in data analytics, BI solutions, and enterprise reporting across healthcare, finance, and technology sectors.</p>
+                
+                <div class="resume-buttons">
+                    <a href="rushmitha-resume.pdf" class="download-btn" download="Rushmitha_Data_Analyst_Resume.pdf">
+                        <i class="fas fa-download"></i> Download PDF Resume
+                    </a>
+                    <a href="rushmitha-resume.pdf" class="view-btn" target="_blank">
+                        <i class="fas fa-eye"></i> View Online
+                    </a>
+                </div>
+                
+                <div class="file-info">
+                    <h4><i class="fas fa-info-circle"></i> Resume Details</h4>
+                    <p>This PDF resume includes my complete professional history, technical skills, certifications, and contact information.</p>
+                    
+                    <div class="file-details">
+                        <div class="file-detail">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Format: PDF</span>
+                        </div>
+                        <div class="file-detail">
+                            <i class="fas fa-history"></i>
+                            <span>Updated: January 2024</span>
+                        </div>
+                        <div class="file-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Experience: 9+ Years</span>
+                        </div>
+                        <div class="file-detail">
+                            <i class="fas fa-download"></i>
+                            <span>Size: ~250 KB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="metrics">
+        <div class="container">
+            <h2>Impact Metrics</h2>
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">Reduction in Manual Reporting</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">60%</div>
+                    <div class="metric-label">Reduction in Reporting Conflicts</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">30%</div>
+                    <div class="metric-label">Reduction in Manual Processing</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">14%</div>
+                    <div class="metric-label">Increase in Marketing Conversion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Data Analyst with 9+ years of experience delivering enterprise-grade analytics, dashboards, and decision-support systems across healthcare, finance, technology, and manufacturing environments.</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Proven ability to translate complex business problems into actionable insights using Power BI, Tableau, SQL, and Python, supporting executives, finance, compliance, fraud, operations, and sales teams.</p>
+                    <p>Expert in building scalable, governed BI ecosystems - migrating organizations from Excel-based reporting to Power BI platforms. Strong background in stakeholder engagement and analytics leadership, leading cross-functional alignment sessions and standardizing KPI definitions.</p>
+                    <p>Experienced in data engineering collaboration, writing user stories, acceptance criteria, and UAT plans to ensure analytics products are production-ready with zero post-deployment data defects.</p>
+                    
+                    <div class="skills-container">
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">GCP</span>
+                        <span class="skill-tag">Data Modeling</span>
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <p>Advanced in SQL-based analytics and data modeling, analyzing millions of records to identify trends, root causes, and automation opportunities. Skilled in cloud and modern data stacks (Azure, AWS, GCP, PostgreSQL), enabling high-performance dashboards and scalable ETL pipelines.</p>
+                    <p>Known for driving business outcomes, including improving claim processing accuracy, increasing marketing conversion by 14%, optimizing ad spend, and enabling profitability and compliance insights.</p>
+                    <p>Adept at self-service BI enablement, training users, maintaining Power BI workspaces, and implementing best-practice governance models for enterprise reporting.</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="#contact" class="cta-button">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-subtitle">A track record of delivering impactful analytics solutions across diverse industries</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2023 - Present</div>
+                    <div class="timeline-content">
+                        <h3>Data Analyst Consultant</h3>
+                        <h4>Healthcare Analytics</h4>
+                        <ul>
+                            <li>Spearheaded the development of 7+ Power BI dashboards for claims, compliance, and billing teams</li>
+                            <li>Enabled C-level leadership to monitor performance KPIs in real time, reducing dependency on static reports</li>
+                            <li>Led quarterly cross-functional alignment sessions to standardize reporting logic and key metric definitions</li>
+                            <li>Reduced reporting conflicts and duplicated data efforts by over 60%</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2021 - 2023</div>
+                    <div class="timeline-content">
+                        <h3>Data Analyst</h3>
+                        <h4>CDW, Chicago (Remote)</h4>
+                        <ul>
+                            <li>Developed reporting dashboards to translate complex data into actionable insights across the organization</li>
+                            <li>Utilized cloud technologies (Azure) to build scalable big data solutions, lowering processing time by 30%</li>
+                            <li>Created visualizations using Tableau and Power BI to present data to stakeholders</li>
+                            <li>Developed SQL queries and Python scripts for ETL operations, optimizing data quality and availability</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2019 - 2021</div>
+                    <div class="timeline-content">
+                        <h3>Data Analyst</h3>
+                        <h4>Boston Scientific, San Diego, CA</h4>
+                        <ul>
+                            <li>Drove adoption of Power BI through training, dashboard enhancements, and transitioning Excel reports to Power BI</li>
+                            <li>Developed data-driven models to inform strategic decisions in PPM, Sales, Marketing, Finance</li>
+                            <li>Formalized documentation of common definitions, best practices, and key findings</li>
+                            <li>Provided monthly, quarterly, and yearly reporting to Senior Management</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2015 - 2019</div>
+                    <div class="timeline-content">
+                        <h3>Data Analyst</h3>
+                        <h4>ITC Infotech - Pune, India</h4>
+                        <ul>
+                            <li>Developed and deployed multiple Power BI dashboards to visualize campaign performance</li>
+                            <li>Increased reporting efficiency by 75%, enabling daily updates for executives across three verticals</li>
+                            <li>Conducted funnel and retention analysis identifying a 21% drop-off in user activation</li>
+                            <li>Migrated disconnected Excel-based reports into a centralized PostgreSQL system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">Comprehensive expertise across the modern data analytics stack</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-chart-bar"></i> BI & Visualization</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Power BI</span>
+                        <span class="skill-item">DAX</span>
+                        <span class="skill-item">Power Query</span>
+                        <span class="skill-item">Data Modeling</span>
+                        <span class="skill-item">Tableau</span>
+                        <span class="skill-item">Excel</span>
+                        <span class="skill-item">KPI Dashboards</span>
+                        <span class="skill-item">RLS</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-database"></i> Databases & SQL</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">SQL</span>
+                        <span class="skill-item">PostgreSQL</span>
+                        <span class="skill-item">SQL Server</span>
+                        <span class="skill-item">Joins</span>
+                        <span class="skill-item">CTEs</span>
+                        <span class="skill-item">Window Functions</span>
+                        <span class="skill-item">Performance Tuning</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming & Analytics</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">pandas</span>
+                        <span class="skill-item">NumPy</span>
+                        <span class="skill-item">Statistical Analysis</span>
+                        <span class="skill-item">Trend Analysis</span>
+                        <span class="skill-item">Forecasting</span>
+                        <span class="skill-item">Cohort Analysis</span>
+                        <span class="skill-item">Funnel Analysis</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-cloud"></i> Cloud Platforms</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Microsoft Azure</span>
+                        <span class="skill-item">AWS</span>
+                        <span class="skill-item">Google Cloud Platform</span>
+                        <span class="skill-item">ETL/ELT Pipelines</span>
+                        <span class="skill-item">Data Transformation</span>
+                        <span class="skill-item">Data Validation</span>
+                        <span class="skill-item">Star Schema</span>
+                        <span class="skill-item">Snowflake Schema</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Open to opportunities in data analytics, BI engineering, and data-driven decision support</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Based in Chicago, IL (Remote Available)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3>Work Authorization</h3>
+                            <p>Authorized to work in the United States</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>rushmitha.analytics@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <h3>Resume</h3>
+                            <p>
+                                <a href="#resume" style="color: white; text-decoration: underline;">
+                                    View & Download Resume
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <p>With 9+ years of experience delivering enterprise-grade analytics solutions, I'm ready to help your organization transform data into strategic action.</p>
+                    <p>I specialize in:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 20px;">
+                        <li>Migrating from Excel-based reporting to Power BI platforms</li>
+                        <li>Building scalable, governed BI ecosystems</li>
+                        <li>Reducing manual reporting by 85%+</li>
+                        <li>Driving data-driven decision making across organizations</li>
+                    </ul>
+                    <a href="mailto:rushmitha.analytics@example.com" class="cta-button">Send Me an Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#resume">Resume</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>© 2024 Rushmitha. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
